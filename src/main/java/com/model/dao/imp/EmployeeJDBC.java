@@ -47,17 +47,9 @@ public class EmployeeJDBC implements EmployeeDao {
             ps.setInt(1,id);
             rs = ps.executeQuery();
             if(rs.next()){
-                Department department = new Department();
-                department.setId(rs.getInt("DepartmentId"));
-                department.setName(rs.getString("DepName"));
+                Department department = instantiateDepartment(rs);
 
-                Employee employee = new Employee();
-                employee.setId(rs.getInt("Id"));
-                employee.setName(rs.getString("Name"));
-                employee.setEmail(rs.getString("Email"));
-                employee.setBaseSalary(rs.getDouble("BaseSalary"));
-                employee.setBirthDate(rs.getDate("BirthDate"));
-                employee.setDepartment(department);
+                Employee employee = instantiateEmployee(rs, department);
                 return employee;
 
             }
@@ -66,6 +58,24 @@ public class EmployeeJDBC implements EmployeeDao {
             throw new RuntimeException(e);
         }
 
+    }
+
+    private Employee instantiateEmployee(ResultSet rs, Department department) throws SQLException {
+        Employee employee = new Employee();
+        employee.setId(rs.getInt("Id"));
+        employee.setName(rs.getString("Name"));
+        employee.setEmail(rs.getString("Email"));
+        employee.setBaseSalary(rs.getDouble("BaseSalary"));
+        employee.setBirthDate(rs.getDate("BirthDate"));
+        employee.setDepartment(department);
+        return  employee;
+    }
+
+    private Department instantiateDepartment(ResultSet rs) throws SQLException {
+        Department department = new Department();
+        department.setId(rs.getInt("DepartmentId"));
+        department.setName(rs.getString("DepName"));
+        return  department;
     }
 
     @Override
