@@ -1,8 +1,10 @@
 package com.model.entities;
 
+import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
-public class Employee {
+public class Employee implements Serializable {
 
     private Integer id;
     private String name;
@@ -64,11 +66,35 @@ public class Employee {
         this.baseSalary = baseSalary;
     }
 
-    public Department getDepartament() {
+    public Department getDepartment() {
         return department;
     }
 
-    public void setDepartament(Department department) {
+    public void setDepartment(Department department) {
         this.department = department;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Employee employee = (Employee) o;
+        return Objects.equals(id, employee.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", birthDate=" + birthDate +
+                ", baseSalary=" + baseSalary +
+                ", department=" + department +
+                '}';
     }
 }
