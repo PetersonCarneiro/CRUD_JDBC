@@ -28,7 +28,7 @@ public class DbConnection {
 
     public static Properties loadProprties(){
         try {
-            FileInputStream fs = new FileInputStream("dp.properties");
+            FileInputStream fs = new FileInputStream("db.properties");
 
             Properties prop = new Properties();
 
