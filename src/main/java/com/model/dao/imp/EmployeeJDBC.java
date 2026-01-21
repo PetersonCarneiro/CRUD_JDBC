@@ -56,8 +56,27 @@ public class EmployeeJDBC implements EmployeeDao {
     }
 
     @Override
-    public void update(Employee dp) {
+    public void update(Employee emp) {
+        PreparedStatement st = null;
+        try{
+            st = conn.prepareStatement(
+                    "UPDATE employee "+
+                    "SET Name = ?, Email = ?, BirthDate = ?, BaseSalary = ?, DepartmentId = ? "+
+                            "WHERE Id = ?");
 
+
+            st.setString(1, emp.getName());
+            st.setString(2,emp.getEmail());
+            st.setDate(3,new Date(emp.getBirthDate().getTime()));
+            st.setDouble(4,emp.getBaseSalary());
+            st.setInt(5,emp.getDepartment().getId());
+            st.setInt(6,emp.getId());
+
+            st.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

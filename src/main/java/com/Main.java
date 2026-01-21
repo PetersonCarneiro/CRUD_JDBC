@@ -32,5 +32,11 @@ public class Main {
         Employee newEmployee = new Employee(null, "Greg","greg@gmail.com", new Date(),4000.0,department);
         employeeDao.insert(newEmployee);
         IO.println("Inserted! New id = "+ newEmployee.getId());
+
+        IO.println("======== TEST 4: Employee Update ===========");
+        employee = employeeDao.findById(1);
+        employee.setName("Marta");
+        employeeDao.update(employee);
+        IO.println("Update Completed");
     }
 }
