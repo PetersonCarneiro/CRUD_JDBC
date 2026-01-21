@@ -8,7 +8,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class EmployeeJDBC implements EmployeeDao {
 
@@ -81,5 +84,39 @@ public class EmployeeJDBC implements EmployeeDao {
     @Override
     public List<Employee> findAll() {
         return List.of();
+    }
+
+    @Override
+    public List<Employee> findByDepartment(Department depart) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+
+        try {
+            ps = conn.prepareStatement(
+                    "SELECT employee.*,department.Name as DepName  " +
+                            "FROM employee INNER JOIN department " +
+                            "ON employee.DepartmentId = department.Id " +
+                            "WHERE DepartmentId = ? " +
+                            "ORDER BY Name" );
+            ps.setInt(1,depart.getId());
+            rs = ps.executeQuery();
+
+            List<Employee> list = new ArrayList<>();
+            Map<Integer,Department> map = new HashMap<>();
+
+            while(rs.next()){
+                Department department = map.get(rs.getInt("DepartmentId"));
+                if(department == null){
+                    department = instantiateDepartment(rs);
+                    map.put(rs.getInt("DepartmentId"),department);
+                }
+                Employee employee = instantiateEmployee(rs, department);
+                list.add(employee);
+
+            }
+            return list;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

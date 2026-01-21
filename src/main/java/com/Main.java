@@ -2,19 +2,25 @@ package com;
 
 import com.model.dao.DaoFactory;
 import com.model.dao.EmployeeDao;
+import com.model.entities.Department;
 import com.model.entities.Employee;
 
 import java.util.Date;
+import java.util.List;
 
 public class Main {
     static void main() {
 
-
+        IO.println("======== TEST 1: Employee findById");
         EmployeeDao employeeDao = DaoFactory.createEmployeerDao();
-
         Employee employee = employeeDao.findById(3);
-
         IO.println(employee);
 
+        IO.println("======== TEST 2: Employee findByDepartment");
+        Department department = new Department(2,null);
+        List<Employee> list = employeeDao.findByDepartment(department);
+        for(Employee ep:list){
+            IO.println(ep);
+        }
     }
 }
