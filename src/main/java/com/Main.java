@@ -33,10 +33,14 @@ public class Main {
         employeeDao.insert(newEmployee);
         IO.println("Inserted! New id = "+ newEmployee.getId());
 
-        IO.println("======== TEST 4: Employee Update ===========");
+        IO.println("======== TEST 5: Employee Update ===========");
         employee = employeeDao.findById(1);
         employee.setName("Marta");
         employeeDao.update(employee);
         IO.println("Update Completed");
+
+        IO.println("======== TEST 6: Employee delete ===========");
+        employeeDao.deleteById(10);
+        IO.println("Delete Completed");
     }
 }

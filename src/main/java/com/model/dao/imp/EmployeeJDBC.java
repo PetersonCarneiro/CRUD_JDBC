@@ -81,7 +81,15 @@ public class EmployeeJDBC implements EmployeeDao {
 
     @Override
     public void deleteById(Integer id) {
+    PreparedStatement st = null;
+        try{
+            st = conn.prepareStatement("DELETE FROM employee WHERE Id = ? ");
 
+            st.setInt(1,id);
+            st.executeUpdate();
+        }catch (SQLException e ){
+            throw new RuntimeException("No Deleted");
+        }
     }
 
     @Override
