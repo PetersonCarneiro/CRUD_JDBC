@@ -23,10 +23,14 @@ public class Main {
             IO.println(ep);
         }
 
-        IO.println("======== TEST 3: Employee findAll");
+        IO.println("======== TEST 3: Employee findAll =============");
         list = employeeDao.findAll();
         for(Employee ep:list){
             IO.println(ep);
         }
+        IO.println("======== TEST 4: Employee insert ===========");
+        Employee newEmployee = new Employee(null, "Greg","greg@gmail.com", new Date(),4000.0,department);
+        employeeDao.insert(newEmployee);
+        IO.println("Inserted! New id = "+ newEmployee.getId());
     }
 }

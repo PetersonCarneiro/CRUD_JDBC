@@ -4,10 +4,8 @@ import com.model.dao.EmployeeDao;
 import com.model.entities.Department;
 import com.model.entities.Employee;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.io.IOException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,8 +20,39 @@ public class EmployeeJDBC implements EmployeeDao {
     }
 
     @Override
-    public void insert(Employee dp) {
+    public void insert(Employee emp) {
+        PreparedStatement st = null;
+        try{
+            st = conn.prepareStatement(
+                    "INSERT INTO employee " +
+                            "(Name, Email, BirthDate, BaseSalary, DepartmentId) " +
+                            "VALUES  " +
+                            "(?, ?, ?, ?, ?)",
+            Statement.RETURN_GENERATED_KEYS);
 
+
+            st.setString(1, emp.getName());
+            st.setString(2,emp.getEmail());
+            st.setDate(3,new Date(emp.getBirthDate().getTime()));
+            st.setDouble(4,emp.getBaseSalary());
+            st.setInt(5,emp.getDepartment().getId());
+
+            int rowsAffected = st.executeUpdate();
+
+            if(rowsAffected > 0){
+                ResultSet rs = st.getGeneratedKeys();
+                if(rs.next()){
+                    int id = rs.getInt(1);
+                    emp.setId(id);
+                }
+            }else{
+                throw new RuntimeException("Unexpected error! No rows affected");
+            }
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
