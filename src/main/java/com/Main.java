@@ -22,5 +22,11 @@ public class Main {
         for(Employee ep:list){
             IO.println(ep);
         }
+
+        IO.println("======== TEST 3: Employee findAll");
+        list = employeeDao.findAll();
+        for(Employee ep:list){
+            IO.println(ep);
+        }
     }
 }
